@@ -42,3 +42,30 @@ We choose for the static value in the code below because it allowes us to acces 
     }
 ```
 
+# Creating menu
+
+In order to define the name and rows your would like your menu to have you'll need to add our annotation above your class as follow
+
+```java
+@Menu(
+        title = "Test Pagination Menu",
+        rows = 6
+)
+public class TestMenu {
+}
+```
+Once you have completed the step above you will need to inhert the MenuProvider to complete the creation of your menu.
+```java
+@Menu(
+        title = "Test Pagination Menu",
+        rows = 6
+)
+public class TestPaginationMenu implements PlayerMenuProvider {
+
+    @Override
+    public void onLoad(@NotNull Player player, @NotNull InventoryContents contents) {
+
+    }
+}
+```
+
