@@ -30,4 +30,17 @@ Gradle dependency:
 	        implementation 'com.github.TryDev07:TriteMenus:-SNAPSHOT'
 	}
 ```
+***
+
+Once you have done this you can start by initializing the menu util in your plugin enable:
+```java
+    
+    private static TriteMenus triteMenus;
+
+    public void onEnable() {
+        triteMenus = new TriteMenus(this);
+    }
+
+
+```
 
