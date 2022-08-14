@@ -31,16 +31,14 @@ Gradle dependency:
 	}
 ```
 ***
+# Initilializing Menu Util
 
-Once you have done this you can start by initializing the menu util in your plugin enable:
+We choose for the static value in the code below because it allowes us to acces the menu class in other classes. You can choose to do this by using dependency injection or any other method as you see fit.
 ```java
-    
     private static TriteMenus triteMenus;
 
     public void onEnable() {
         triteMenus = new TriteMenus(this);
     }
-
-
 ```
 
