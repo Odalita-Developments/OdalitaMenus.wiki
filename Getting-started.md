@@ -1,7 +1,5 @@
 In order to get started you would need to add the libary to your project using **maven** or **gradle**
 
-***
-
 Maven Dependency:
 ```xml
 	<repository>
@@ -30,7 +28,6 @@ Gradle dependency:
 	        implementation 'com.github.TryDev07:TriteMenus:-SNAPSHOT'
 	}
 ```
-***
 # Initilializing Menu Util
 
 We choose for the static value in the code below because it allowes us to acces the menu class in other classes. You can choose to do this by using dependency injection or any other method as you see fit.
