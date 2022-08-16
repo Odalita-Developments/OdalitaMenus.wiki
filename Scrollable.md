@@ -25,6 +25,6 @@ Scrollable scrollable = inventoryContents.scrollable("example", 5, 7)
     .single(0, 1)
     .horizontally();
 
-// This will initialize a scrollable with the id 'example', a per page view of '5 * 7 = 35' slots, starting at row 0 and column 1, which means,
-// columns 0 and 8 are not used. (See image below)
+// This will initialize a scrollable with the id 'example', a per page view of '5 * 7 = 35' slots,
+// starting at row 0 and column 1, which means, columns 0 and 8 are not used. (See image below)
 ```
