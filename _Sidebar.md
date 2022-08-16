@@ -1,6 +1,7 @@
 ### Documentation:
   - [Home](Home) 
   - [Getting Started](Getting-started)
-    - [test](Getting-started#initilializing-menu-util)
+    - [Initilializing Menu Util](Getting-started#initilializing-menu-util)
+    - [Creating Menu](Getting-started##creating-menu)
   - [Inventory Contents](InventoryContents) 
 
