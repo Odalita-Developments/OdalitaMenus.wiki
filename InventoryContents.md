@@ -179,6 +179,8 @@ The getSearchQuery method will give the result of a registered search id. This w
 String getSearchQuery(String id);
 ```
 
+
+\
 # SlotPos
 The SlotPos type we talked about earlier is nothing more than an class that contains the row and column you specify.
 We choose to use this type of syntax for selecting our inventory positions becuase it allowed for mutiple aproaches which would result in the same results.
