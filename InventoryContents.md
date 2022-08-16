@@ -1,9 +1,13 @@
-There are a few of the methods down below that contain a parameter with the type `SlotPos`, these methods have each 2 copies,
-one where you have to specify a `int row` and `int column`. And another where you have to specify a `int slot`.
-All three methods do exactly the same thing except you have the option to specify a different way of the slot position in the inventory.
+# InventoryContents
+This interface is present in every default menu provider, this is the interface where all methods are present to set, add, fill, etc. items in the menu.
 
 ***
 
+\
+There are a few of the methods down below that contain a parameter with the type `SlotPos`, these methods have each 2 copies, one where you have to specify a `int row` and `int column`. And another where you have to specify a `int slot`. All three methods do exactly the same thing except you have the option to specify a different way of the slot position in the inventory.
+
+
+\
 The set method is as simple as you think, you set the given item on the given position in the menu.
 ```java
 set(SlotPos slotPos,  MenuItem item, boolean override);
