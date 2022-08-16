@@ -47,7 +47,8 @@ setUpdatable(SlotPos slotPos, Supplier< ItemStack> itemStack, Consumer< Inventor
 createIterator(String iterator,  MenuIteratorType menuIteratorType, int startRow, int startColumn);
 ```
 ```java
-createSimpleIterator(MenuIteratorType menuIteratorType, int startRow, int startColumn, List< MenuItem> menuItems, int... blacklisted);
+createSimpleIterator(MenuIteratorType menuIteratorType, int startRow, int startColumn, 
+   List<MenuItem> menuItems, int... blacklisted);
 ```
 ```java
 createPatternIterator(Class<? extends IteratorPattern> clazz,  List< MenuItem> menuItems);
