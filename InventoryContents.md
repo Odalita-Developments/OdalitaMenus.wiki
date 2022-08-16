@@ -196,7 +196,7 @@ This function does pretty much the same as the one above. The only difference in
 public static SlotPos of(int slot);
 ```
 
-This function is inteded to be used in other types of inventories such as `Droppers` therefor you'll have the parameters height and width because those types of inventories differ from the usual `9x6` size.
+This function is inteded to be used in other types of inventories such as `Droppers` therefor you'll have the parameters height and width because those types of inventories differ from the usual `6x9` size.
 ```java
 public static SlotPos of(int height, int width, int row, int column);
 ```
