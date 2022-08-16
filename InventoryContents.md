@@ -38,16 +38,16 @@ setClickable(SlotPos slotPos,  Material material,  Consumer< InventoryClickEvent
 setClickable(SlotPos slotPos,  Material material,  String displayName,  Consumer< InventoryClickEvent> event);
 ```
 ```java
-setUpdatable(SlotPos slotPos,  Supplier< ItemStack> itemStack,  Consumer< InventoryClickEvent> event);
+setUpdatable(SlotPos slotPos, Supplier< ItemStack> itemStack, Consumer< InventoryClickEvent> event);
 ```
 ```java
-setUpdatable(SlotPos slotPos,  Supplier< ItemStack> itemStack,  Consumer< InventoryClickEvent> event, int time);
+setUpdatable(SlotPos slotPos, Supplier< ItemStack> itemStack, Consumer< InventoryClickEvent> event, int time);
 ```
 ```java
 createIterator(String iterator,  MenuIteratorType menuIteratorType, int startRow, int startColumn);
 ```
 ```java
-createSimpleIterator(MenuIteratorType menuIteratorType, int startRow, int startColumn,  List< MenuItem> menuItems, int... blacklisted);
+createSimpleIterator(MenuIteratorType menuIteratorType, int startRow, int startColumn, List< MenuItem> menuItems, int... blacklisted);
 ```
 ```java
 createPatternIterator(Class<? extends IteratorPattern> clazz,  List< MenuItem> menuItems);
