@@ -3,7 +3,7 @@ This interface is present in every default menu provider, this is the interface 
 ***
 
 \
-There are a few of the methods down below that contain a parameter with the type `SlotPos`, these methods have each 2 copies, one where you have to specify a `int row` and `int column`. And another where you have to specify a `int slot`. All three methods do exactly the same thing except you have the option to specify a different way of the slot position in the inventory.
+There are a few of the methods down below that contain a parameter with the type [SlotPos](InventoryContents#SlotPos), these methods have each 2 copies, one where you have to specify a `int row` and `int column`. And another where you have to specify a `int slot`. All three methods do exactly the same thing except you have the option to specify a different way of the slot position in the inventory.
 
 
 \
@@ -177,4 +177,31 @@ closeInventory(Player player,  PlaceableItemsCloseAction action);
 The getSearchQuery method will give the result of a registered search id. This works with the SearchItem item.
 ```java
 String getSearchQuery(String id);
+```
+
+# SlotPos
+The SlotPos type we talked about earlier is nothing more than an class that contains the row and column you specify.
+We choose to use this type of syntax for selecting our inventory positions becuase it allowed for mutiple aproaches which would result in the same results.
+
+The class contains 4 different methods which you can see down below.
+***
+
+This function allowes you to create a SlotPos Variable based on the row and column you provide.
+```java
+public static SlotPos of(int row, int column);
+```
+
+This function does pretty much the same as the one above. The only difference in this one is here you'll have to provide the complete slot such as `40`
+```java
+public static SlotPos of(int slot);
+```
+
+This function is inteded to be used in other types of inventories such as `Droppers` therefor you'll have the parameters height and width because those types of inventories differ from the usual `9x6` size.
+```java
+public static SlotPos of(int height, int width, int row, int column);
+```
+
+The function here is the same as above except for the entire slot difference. So you'll have to provide an complete integer such as `40`.
+```java
+public static SlotPos of(int height, int width, int slot);
 ```
