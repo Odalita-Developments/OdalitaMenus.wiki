@@ -2,7 +2,7 @@ There are a few of the methods down below that contain a parameter with the type
 one where you have to specify a `int row` and `int column`. And another where you have to specify a `int slot`.
 All three methods do exactly the same thing except you have the option to specify a different way of the slot position in the inventory.
 
-###
+```
 
 The set method is as simple as you think, you set the given item on the given position in the menu.
 ```java
