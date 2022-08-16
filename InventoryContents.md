@@ -1,4 +1,3 @@
-# InventoryContents
 This interface is present in every default menu provider, this is the interface where all methods are present to set, add, fill, etc. items in the menu.
 
 ***
