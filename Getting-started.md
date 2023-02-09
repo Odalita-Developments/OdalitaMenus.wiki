@@ -10,7 +10,7 @@ Maven Dependency:
 	<dependency>
 	    <groupId>com.github.TryDev07</groupId>
 	    <artifactId>TriteMenus</artifactId>
-	    <version>-SNAPSHOT</version>
+	    <version>version</version>
 	</dependency>
 ```
 
@@ -25,7 +25,7 @@ Gradle dependency:
 	}
 
 	dependencies {
-	        implementation 'com.github.TryDev07:TriteMenus:-SNAPSHOT'
+	        implementation 'com.github.TryDev07:TriteMenus:version'
 	}
 ```
 # Initilializing Menu Util
@@ -35,7 +35,7 @@ We choose for the static value in the code below because it allowes us to acces 
     private static TriteMenus triteMenus;
 
     public void onEnable() {
-        triteMenus = new TriteMenus(this);
+        triteMenus = TriteMenus.createInstance(this);
     }
 ```
 
@@ -60,7 +60,7 @@ Once you have completed the step above you will need to inhert the MenuProvider 
 public class TestPaginationMenu implements PlayerMenuProvider {
 
     @Override
-    public void onLoad(@NotNull Player player, @NotNull InventoryContents contents) {
+    public void onLoad(@NotNull Player player, @NotNull InventoryContents inventoryContents ) {
 
     }
 }
