@@ -1,32 +1,32 @@
 In order to get started you would need to add the libary to your project using **maven** or **gradle**
 
-Maven Dependency:
+Maven dependency:
 ```xml
-	<repository>
-	    <id>jitpack.io</id>
-	    <url>https://jitpack.io</url>
-	</repository>
+<repository>
+    <id>jitpack.io</id>
+    <url>https://jitpack.io</url>
+</repository>
 
-	<dependency>
-	    <groupId>com.github.Odalita-Developments</groupId>
-	    <artifactId>OdalitaMenus</artifactId>
-	    <version>version</version>
-	</dependency>
+<dependency>
+    <groupId>com.github.Odalita-Developments</groupId>
+    <artifactId>OdalitaMenus</artifactId>
+    <version>version</version>
+</dependency>
 ```
 
 
 Gradle dependency:
 ```gradle
-	allprojects {
-		repositories {
-			...
-			maven { url 'https://jitpack.io' }
-		}
-	}
+allprojects {
+    repositories {
+        ...
+        maven { url 'https://jitpack.io' }
+    }
+}
 
-	dependencies {
-	        implementation 'com.github.Odalita-Developments:OdalitaMenus:version'
-	}
+dependencies {
+    implementation 'com.github.Odalita-Developments:OdalitaMenus:version'
+}
 ```
 # Initilializing Menu Util
 
