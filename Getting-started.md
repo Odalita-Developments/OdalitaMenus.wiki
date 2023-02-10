@@ -32,10 +32,10 @@ Gradle dependency:
 
 We choose for the static value in the code below because it allowes us to acces the menu class in other classes. You can choose to do this by using dependency injection or any other method as you see fit.
 ```java
-    private static TriteMenus triteMenus;
+    private static OdalitaMenus odalitaMenus;
 
     public void onEnable() {
-        triteMenus = TriteMenus.createInstance(this);
+        odalitaMenus = OdalitaMenus.createInstance(this);
     }
 ```
 
