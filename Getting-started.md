@@ -8,8 +8,8 @@ Maven Dependency:
 	</repository>
 
 	<dependency>
-	    <groupId>com.github.TryDev07</groupId>
-	    <artifactId>TriteMenus</artifactId>
+	    <groupId>com.github.Odalita-Developments</groupId>
+	    <artifactId>OdalitaMenus</artifactId>
 	    <version>version</version>
 	</dependency>
 ```
@@ -25,7 +25,7 @@ Gradle dependency:
 	}
 
 	dependencies {
-	        implementation 'com.github.TryDev07:TriteMenus:version'
+	        implementation 'com.github.Odalita-Developments:OdalitaMenus:version'
 	}
 ```
 # Initilializing Menu Util
