@@ -21,5 +21,5 @@
     - [Repeated pattern](Scrollable#repeated-pattern)
   - [Frames](Frames)
     - [Frame menu providers](Frames#providers)
-    - [Frame menu provider loader](Frames#loader)
+    - [Unavailable InventoryContents methods](Frames#unavailable-inventorycontents-methods)
   - [Providers](Providers)
