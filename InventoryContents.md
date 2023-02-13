@@ -93,11 +93,11 @@ Refreshable items can be used to manually update an item in the inventory.
 setRefreshable(SlotPos slotPos, Supplier<MenuItem> item, boolean override);
 ```
 
+The refresh item methods will only update items that are set as refreshable or are updatable according to MenuItem#isUpdatable to force update the item.
+
 ```java
 refreshItem(SlotPos slotPos);
 ```
-
-The refresh item methods will only update items that are set as refreshable.
 
 ```java
 refreshItems(SlotPos... slotPosses);

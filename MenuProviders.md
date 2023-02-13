@@ -200,9 +200,3 @@ public final class TestPlugin extends JavaPlugin {
     }
 }
 ```
-
-\
-**(Note)** You don't need to register the loader, you can also use the loader like this, but with this you always need to specify the loader:
-```java
-this.odalitaMenus.openMenu(new MyCustomTestMenu(), player, new MyCustomMenuProviderLoader());
-```
