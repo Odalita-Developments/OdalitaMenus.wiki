@@ -38,3 +38,9 @@ Scrollable scrollable = InventoryContents#scrollable(String id, int showYAxis, i
     .horizontally(); // Use either horizontally or vertically to define the direction of this scrollable
     .vertically();
 ```
+
+# Single
+
+# Pattern
+
+# Repeated pattern

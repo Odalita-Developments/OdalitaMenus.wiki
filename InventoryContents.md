@@ -156,11 +156,11 @@ createSimpleIterator(MenuIteratorType menuIteratorType, int startRow, int startC
 ```
 
 ```java
-createPatternIterator(Class<?extends IteratorPattern> clazz,List<MenuItem> menuItems);
+createPatternIterator(Class<?extends IteratorPattern> clazz, List<MenuItem> menuItems);
 ```
 
 ```java
-createDirectionsPatternIterator(Class<?extends DirectionPattern> clazz,List<MenuItem> menuItems);
+createDirectionsPatternIterator(Class<?extends DirectionPattern> clazz, List<MenuItem> menuItems);
 ```
 
 \
