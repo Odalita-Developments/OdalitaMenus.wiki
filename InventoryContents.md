@@ -253,6 +253,10 @@ registerFrameOverlaySlots(SlotPos... slots);
 registerFrameOverlaySlots(int... slots);
 ```
 
+```java
+String loadedFrameId();
+```
+
 \
 Learn more about the scheduler [here](InventoryContents#Scheduler).
 \
