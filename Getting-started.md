@@ -45,8 +45,7 @@ In order to define the name and rows your would like your menu to have you'll ne
 
 ```java
 @Menu(
-        title = "Test Pagination Menu",
-        rows = 6
+        title = "Test Pagination Menu"
 )
 public class TestMenu {
 }
@@ -54,8 +53,7 @@ public class TestMenu {
 Once you have completed the step above you will need to inhert the MenuProvider to complete the creation of your menu.
 ```java
 @Menu(
-        title = "Test Pagination Menu",
-        rows = 6
+        title = "Test Pagination Menu"
 )
 public class TestPaginationMenu implements PlayerMenuProvider {
 
