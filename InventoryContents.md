@@ -11,7 +11,7 @@ way of the slot position in the inventory.
 \
 Also note that some of these methods have the *optional* parameter `boolean override`, if this parameter is false and
 there is already an item present on the given slot position, this item will not be set and will remain the item it
-already was.
+already was. By default, this parameter is set to `true`.
 
 \
 The set method is as simple as you think, you set the given item on the given position in the menu.

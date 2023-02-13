@@ -10,6 +10,7 @@
     - [Scheduler](InventoryContents#scheduler)
   - [Menu providers](MenuProviders)
     - [Menu provider loader](MenuProviders#loader)
+    - [Custom menu provider](MenuProviders#custom)
   - [Placeable items](PlaceableItems)
   - [Iterators](Iterators)
   - [Patterns](Patterns)
