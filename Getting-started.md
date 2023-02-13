@@ -32,7 +32,7 @@ dependencies {
 
 We choose for the static value in the code below because it allowes us to acces the menu class in other classes. You can choose to do this by using dependency injection or any other method as you see fit.
 ```java
-    private static OdalitaMenus odalitaMenus;
+    private OdalitaMenus odalitaMenus;
 
     public void onEnable() {
         odalitaMenus = OdalitaMenus.createInstance(this);
