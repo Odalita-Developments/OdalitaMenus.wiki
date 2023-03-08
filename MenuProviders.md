@@ -21,9 +21,9 @@ per player, e.g. an item with personal information like their name, their rank, 
 public final class GlobalMenu implements GlobalMenuProvider {
 
     @Override
-    public void onLoad(@NotNull InventoryContents inventoryContents) {
+    public void onLoad(@NotNull MenuContents menuContents) {
         // Fill global menu with black stained glass panes
-        inventoryContents.fill(DisplayItem.of(new ItemStack(Material.BLACK_STAINED_GLASS_PANE)));
+        menuContents.fill(DisplayItem.of(new ItemStack(Material.BLACK_STAINED_GLASS_PANE)));
     }
 }
 ```
@@ -39,12 +39,12 @@ public final class GlobalMenu implements GlobalMenuProvider {
 public final class PlayerMenu implements PlayerMenuProvider {
 
     @Override
-    public void onLoad(@NotNull Player player, @NotNull InventoryContents inventoryContents) {
+    public void onLoad(@NotNull Player player, @NotNull MenuContents menuContents) {
         // Fill player menu with black stained glass panes
-        inventoryContents.fill(DisplayItem.of(new ItemStack(Material.BLACK_STAINED_GLASS_PANE)));
+        menuContents.fill(DisplayItem.of(new ItemStack(Material.BLACK_STAINED_GLASS_PANE)));
 
         // Set an item on slot 4 with the player's name
-        inventoryContents.setDisplay(4, Material.BOOK, player.getName());
+        menuContents.setDisplay(4, Material.BOOK, player.getName());
     }
 }
 ```
@@ -77,7 +77,7 @@ So how do we use this loader? Well, it's very simple, the loader has one method;
 ```java
 public interface MenuProviderLoader<P extends MenuProvider> {
 
-    void load(@NotNull P provider, @NotNull Player player, @NotNull InventoryContents inventoryContents);
+    void load(@NotNull P provider, @NotNull Player player, @NotNull MenuContents menuContents);
 }
 ```
 This method needs an implementation for a specific menu provider.
@@ -127,7 +127,7 @@ The custom menu provider **always** needs to be an interface, and it needs to ex
 ```java
 public interface MyCustomMenuProvider extends MenuProvider {
 
-    void loadMyMenu(@NotNull Player player, @NotNull MyCustomPlayer myCustomPlayer, @NotNull InventoryContents inventoryContents);
+    void loadMyMenu(@NotNull Player player, @NotNull MyCustomPlayer myCustomPlayer, @NotNull MenuContents menuContents);
 }
 ```
 Now we have our custom provider, but we still need to create a loader for it, so let's do that.
@@ -135,12 +135,12 @@ Now we have our custom provider, but we still need to create a loader for it, so
 public final class MyCustomMenuProviderLoader implements MenuProviderLoader<MyCustomMenuProvider> {
     
     @Override
-    public void load(@NotNull MyCustomMenuProvider provider, @NotNull Player player, @NotNull InventoryContents inventoryContents) {
+    public void load(@NotNull MyCustomMenuProvider provider, @NotNull Player player, @NotNull MenuContents menuContents) {
         // Get the custom player data
         MyCustomPlayer myCustomPlayer = MyCustomPlayer.get(player);
         
         // Call the custom method on the provider
-        provider.loadMyMenu(player, myCustomPlayer, inventoryContents);
+        provider.loadMyMenu(player, myCustomPlayer, menuContents);
     }
 }
 ```
@@ -168,15 +168,15 @@ Now we can create a menu with our custom provider like this:
 public final class MyCustomTestMenu implements MyCustomMenuProvider {
     
     @Override
-    public void loadMyMenu(@NotNull Player player, @NotNull MyCustomPlayer myCustomPlayer, @NotNull InventoryContents inventoryContents) {
+    public void loadMyMenu(@NotNull Player player, @NotNull MyCustomPlayer myCustomPlayer, @NotNull MenuContents menuContents) {
         // Fill the menu with black stained glass panes
-        inventoryContents.fill(DisplayItem.of(new ItemStack(Material.BLACK_STAINED_GLASS_PANE)));
+        menuContents.fill(DisplayItem.of(new ItemStack(Material.BLACK_STAINED_GLASS_PANE)));
         
         // Set an item on slot 4 with the player's name
-        inventoryContents.setDisplay(4, Material.BOOK, player.getName());
+        menuContents.setDisplay(4, Material.BOOK, player.getName());
         
         // Set an item on slot 13 with the custom player's rank
-        inventoryContents.setDisplay(13, Material.PAPER, myCustomPlayer.getRank().getFormattedDisplayName());
+        menuContents.setDisplay(13, Material.PAPER, myCustomPlayer.getRank().getFormattedDisplayName());
     }
 }
 ```

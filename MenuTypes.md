@@ -31,11 +31,11 @@ These types can be used by adding the type to the annotation as follow:
 public final class TestChestSixRowMenu implements GlobalMenuProvider {
     
     @Override
-    public void onLoad(@NotNull InventoryContents inventoryContents) {
+    public void onLoad(@NotNull MenuContents menuContents) {
     }
 }
 ```
 
 **(Note)** Please note that all types, except for the chest types, are currently experimental and may not work as expected.
 
-Now we know what menu types are available and how we can use them, let's take a deeper look at the [inventory contents](InventoryContents).
+Now we know what menu types are available and how we can use them, let's take a deeper look at the [menu contents](MenuContents).

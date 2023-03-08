@@ -30,7 +30,6 @@ dependencies {
 ```
 # Initilializing Menu Util
 
-We choose for the static value in the code below because it allowes us to acces the menu class in other classes. You can choose to do this by using dependency injection or any other method as you see fit.
 ```java
 public final class TestPlugin extends JavaPlugin {
     
@@ -54,7 +53,7 @@ In order to define the name and rows your would like your menu to have you'll ne
 public class TestMenu {
 }
 ```
-Once you have completed the step above you will need to inhert the MenuProvider to complete the creation of your menu.
+Once you have completed the step above you will need to inherit the MenuProvider to complete the creation of your menu.
 ```java
 @Menu(
         title = "Test Menu"
@@ -62,7 +61,7 @@ Once you have completed the step above you will need to inhert the MenuProvider 
 public class TestMenu implements PlayerMenuProvider {
 
     @Override
-    public void onLoad(@NotNull Player player, @NotNull InventoryContents inventoryContents) {
+    public void onLoad(@NotNull Player player, @NotNull MenuContents menuContents) {
         // This is where you would add your items to the menu
     }
 }

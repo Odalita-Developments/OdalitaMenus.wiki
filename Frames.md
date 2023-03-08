@@ -22,7 +22,7 @@ So let's create a menu frame:
 public final class TestFrame implements PlayerMenuFrameProvider {
 
     @Override
-    public void onLoad(@NotNull Player player, @NotNull InventoryContents inventoryContents) {
+    public void onLoad(@NotNull Player player, @NotNull MenuContents menuContents) {
     }
 }
 ```
@@ -54,8 +54,8 @@ Now that we know how the slot counting works, let's set an item on slot 17 in th
 public final class TestFrame implements PlayerMenuFrameProvider {
 
     @Override
-    public void onLoad(@NotNull Player player, @NotNull InventoryContents inventoryContents) {
-        inventoryContents.setDisplay(17, Material.DIAMOND);
+    public void onLoad(@NotNull Player player, @NotNull MenuContents menuContents) {
+        menuContents.setDisplay(17, Material.DIAMOND);
     }
 }
 ```
@@ -85,9 +85,9 @@ Now let's create a menu to register and load our frame:
 public final class TestFrameMenu implements PlayerMenuProvider {
 
     @Override
-    public void onLoad(@NotNull Player player, @NotNull InventoryContents inventoryContents) {
-        inventoryContents.registerFrame("test-frame", 11, TestFrame.class);
-        inventoryContents.loadFrame("test-frame");
+    public void onLoad(@NotNull Player player, @NotNull MenuContents menuContents) {
+        menuContents.registerFrame("test-frame", 11, TestFrame.class);
+        menuContents.loadFrame("test-frame");
     }
 }
 ```
@@ -110,8 +110,8 @@ look:
 public final class OtherTestFrame implements PlayerMenuFrameProvider {
 
     @Override
-    public void onLoad(@NotNull Player player, @NotNull InventoryContents inventoryContents) {
-        inventoryContents.setDisplay(17, Material.PAPER);
+    public void onLoad(@NotNull Player player, @NotNull MenuContents menuContents) {
+        menuContents.setDisplay(17, Material.PAPER);
     }
 }
 ```
@@ -129,22 +129,22 @@ Now let's register this frame too and add a button to switch between the two fra
 public final class TestFrameMenu implements PlayerMenuProvider {
 
     @Override
-    public void onLoad(@NotNull Player player, @NotNull InventoryContents inventoryContents) {
-        inventoryContents.registerFrame("test-frame", 11, TestFrame.class);
-        inventoryContents.registerFrame("other-test-frame", 11, OtherTestFrame.class);
+    public void onLoad(@NotNull Player player, @NotNull MenuContents menuContents) {
+        menuContents.registerFrame("test-frame", 11, TestFrame.class);
+        menuContents.registerFrame("other-test-frame", 11, OtherTestFrame.class);
 
         // Default loaded frame
-        inventoryContents.loadFrame("test-frame");
+        menuContents.loadFrame("test-frame");
 
-        inventoryContents.setClickable(0, Material.BOOK, "Switch frame", (event) -> {
+        menuContents.setClickable(0, Material.BOOK, "Switch frame", (event) -> {
             // Switch between the two frames, unload does not have to be called,
             // it will be called automatically if there is already a frame loaded
 
-            String loadedFrameId = inventoryContents.loadedFrameId();
+            String loadedFrameId = menuContents.loadedFrameId();
             if (loadedFrameId != null && loadedFrameId.equals("test-frame")) {
-                inventoryContents.loadFrame("other-test-frame");
+                menuContents.loadFrame("other-test-frame");
             } else {
-                inventoryContents.loadFrame("test-frame");
+                menuContents.loadFrame("test-frame");
             }
         });
     }
@@ -175,30 +175,30 @@ Let's do that:
 public final class TestFrameMenu implements PlayerMenuProvider {
 
     @Override
-    public void onLoad(@NotNull Player player, @NotNull InventoryContents inventoryContents) {
-        inventoryContents.registerFrame("test-frame", 11, TestFrame.class);
-        inventoryContents.registerFrame("other-test-frame", 11, OtherTestFrame.class);
+    public void onLoad(@NotNull Player player, @NotNull MenuContents menuContents) {
+        menuContents.registerFrame("test-frame", 11, TestFrame.class);
+        menuContents.registerFrame("other-test-frame", 11, OtherTestFrame.class);
 
         // Default loaded frame
-        inventoryContents.loadFrame("test-frame");
+        menuContents.loadFrame("test-frame");
 
-        inventoryContents.setClickable(0, Material.BOOK, "Switch frame", (event) -> {
+        menuContents.setClickable(0, Material.BOOK, "Switch frame", (event) -> {
             // Switch between the two frames, unload does not have to be called,
             // it will be called automatically if there is already a frame loaded
 
-            String loadedFrameId = inventoryContents.loadedFrameId();
+            String loadedFrameId = menuContents.loadedFrameId();
             if (loadedFrameId != null && loadedFrameId.equals("test-frame")) {
-                inventoryContents.loadFrame("other-test-frame");
+                menuContents.loadFrame("other-test-frame");
             } else {
-                inventoryContents.loadFrame("test-frame");
+                menuContents.loadFrame("test-frame");
             }
         });
 
         // Set slot 49 as an overlay slot
-        inventoryContents.registerFrameOverlaySlots(49); // You can register multiple slots at once
+        menuContents.registerFrameOverlaySlots(49); // You can register multiple slots at once
 
         // Set a close item at slot 49
-        inventoryContents.set(49, CloseItem.get());
+        menuContents.set(49, CloseItem.get());
     }
 }
 ```
@@ -222,7 +222,7 @@ Frames use the `MenuFrameProvider` interface for providers and `MenuFrameProvide
 \
 Also registering custom provider loaders uses a different method; `OdalitaMenus#registerFrameProviderLoader()`.
 
-# Unavailable InventoryContents methods
+# Unavailable MenuContents methods
 
 For now there are two features that can't be used inside a menu frame, those are `Placeable items` and `Menu frames`, so
 you can't register/load/unload a frame inside a frame.
