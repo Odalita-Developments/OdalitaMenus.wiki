@@ -13,8 +13,7 @@ Also instead of using the `Menu` annotation, we now use the `MenuFrame` annotati
 \
 So let's create a menu frame:
 
-```java
-
+```
 @MenuFrame(
         width = 7,
         height = 5
@@ -45,8 +44,7 @@ count from 0 to 34 with 7 columns and 5 rows.
 \
 Now that we know how the slot counting works, let's set an item on slot 17 in the frame, to put it in the center:
 
-```java
-
+```
 @MenuFrame(
         width = 7,
         height = 5
@@ -76,8 +74,7 @@ So that means our frame will be put in the menu like this:
 \
 Now let's create a menu to register and load our frame:
 
-```java
-
+```
 @Menu(
         title = "Test frame menu",
         type = MenuType.CHEST_6_ROW
@@ -101,8 +98,7 @@ Now we have registered and loaded our frame in the menu, so let's take a look at
 Now let's create a second frame with a paper instead of a diamond to switch between the two frames and see how that'll
 look:
 
-```java
-
+```
 @MenuFrame(
         width = 7,
         height = 5
@@ -120,8 +116,7 @@ public final class OtherTestFrame implements PlayerMenuFrameProvider {
 \
 Now let's register this frame too and add a button to switch between the two frames:
 
-```java
-
+```
 @Menu(
         title = "Test frame menu",
         type = MenuType.CHEST_6_ROW
@@ -166,8 +161,7 @@ frame. The solution to this is to register that slot (49) as a frame overlay slo
 \
 Let's do that:
 
-```java
-
+```
 @Menu(
         title = "Test frame menu",
         type = MenuType.CHEST_6_ROW

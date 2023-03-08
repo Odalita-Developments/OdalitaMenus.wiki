@@ -1,4 +1,5 @@
 We have added support for multiple menu types (inventory types), here is a list of all types:
+
 - ANVIL
 - BEACON
 - BLAST_FURNACE
@@ -23,7 +24,8 @@ We have added support for multiple menu types (inventory types), here is a list 
 - WINDOW_3X3
 
 These types can be used by adding the type to the annotation as follow:
-```java
+
+```
 @Menu(
         title = "Test Chest 6 Row Menu",
         type = MenuType.CHEST_6_ROW // This is where we define the menu type, it can be accessed by the enum MenuType
@@ -36,6 +38,8 @@ public final class TestChestSixRowMenu implements GlobalMenuProvider {
 }
 ```
 
-**(Note)** Please note that all types, except for the chest types, are currently experimental and may not work as expected.
+**(Note)** Please note that all types, except for the chest types, are currently experimental and may not work as
+expected.
 
-Now we know what menu types are available and how we can use them, let's take a deeper look at the [menu contents](MenuContents).
+Now we know what menu types are available and how we can use them, let's take a deeper look at
+the [menu contents](MenuContents).

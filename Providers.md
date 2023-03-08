@@ -72,7 +72,7 @@ In this interface there are a few methods you can override to create your own de
 \
 The default item provider looks like this:
 
-```java
+```
 public final class DefaultItemProcessor implements DefaultItemProvider {
 
     @Override

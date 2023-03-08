@@ -74,45 +74,51 @@ If you create or use a menu provider without a loader registered, it will throw 
 \
 \
 So how do we use this loader? Well, it's very simple, the loader has one method;
+
 ```java
 public interface MenuProviderLoader<P extends MenuProvider> {
 
     void load(@NotNull P provider, @NotNull Player player, @NotNull MenuContents menuContents);
 }
 ```
+
 This method needs an implementation for a specific menu provider.
 \
 \
 The default loader looks like this:
+
 ```java 
-static <P extends MenuProvider> MenuProviderLoader<P> defaultLoader() {
-    return (provider, player, contents) -> {
-        if (provider instanceof PlayerMenuProvider playerMenuProvider) {
-            playerMenuProvider.onLoad(player, contents);
-        } else if (provider instanceof GlobalMenuProvider globalMenuProvider) {
-            globalMenuProvider.onLoad(contents);
-        } else {
-            throw new IllegalStateException("Unknown provider type: " + provider.getClass().getName());
+static<P extends MenuProvider> MenuProviderLoader<P> defaultLoader(){
+        return(provider,player,contents)->{
+        if(provider instanceof PlayerMenuProvider playerMenuProvider){
+        playerMenuProvider.onLoad(player,contents);
+        }else if(provider instanceof GlobalMenuProvider globalMenuProvider){
+        globalMenuProvider.onLoad(contents);
+        }else{
+        throw new IllegalStateException("Unknown provider type: "+provider.getClass().getName());
         }
-    };
-}
+        };
+        }
 ```
+
 \
 Registering a loader can be done like this:
+
 ```java
 public final class TestPlugin extends JavaPlugin {
-    
+
     private OdalitaMenus odalitaMenus;
 
     @Override
     public void onEnable() {
         odalitaMenus = OdalitaMenus.createInstance(this);
-        
+
         // Call the registerProviderLoader method on the OdalitaMenus instance with the provider interface class and your custom loader.
         odalitaMenus.registerProviderLoader(MyCustomProviderInterface.class, new MyCustomProviderLoader());
     }
 }
 ```
+
 So in order to use your own menu provider, you need to create a loader for it, and register it.
 \
 In section [Custom](MenuProviders#custom) we will take a look at how to create a custom provider and loader.
@@ -124,14 +130,16 @@ provider, you need to register a menu provider loader. So let's create a custom 
 \
 The custom menu provider **always** needs to be an interface, and it needs to extend the `MenuProvider` interface.
 
-```java
+```
 public interface MyCustomMenuProvider extends MenuProvider {
 
     void loadMyMenu(@NotNull Player player, @NotNull MyCustomPlayer myCustomPlayer, @NotNull MenuContents menuContents);
 }
 ```
+
 Now we have our custom provider, but we still need to create a loader for it, so let's do that.
-```java
+
+```
 public final class MyCustomMenuProviderLoader implements MenuProviderLoader<MyCustomMenuProvider> {
     
     @Override
@@ -144,8 +152,10 @@ public final class MyCustomMenuProviderLoader implements MenuProviderLoader<MyCu
     }
 }
 ```
+
 Now we have our custom provider and loader, but we still need to register them.
-```java
+
+```
 public final class TestPlugin extends JavaPlugin {
     
     private OdalitaMenus odalitaMenus;
@@ -161,7 +171,8 @@ public final class TestPlugin extends JavaPlugin {
 ```
 
 Now we can create a menu with our custom provider like this:
-```java
+
+```
 @Menu(
         title = "My custom menu"
 )
@@ -182,7 +193,8 @@ public final class MyCustomTestMenu implements MyCustomMenuProvider {
 ```
 
 Now we have our menu with our custom menu provider, so let's open it for a player.
-```java
+
+```
 public final class TestPlugin extends JavaPlugin {
     
     private OdalitaMenus odalitaMenus;
