@@ -122,5 +122,8 @@ A little smaller huh? There is just one thing we need to do in the builder and t
 If we end the builder with this method, we tell the scrollable to repeat the pattern if necessary. So now we can add as
 many items as we want and it will just continue to make the snake pattern for us.
 \
+_(Keep in mind that repeated can't be used when you have selected both directions using `horizontallyAndVertically()` in
+the builder)_
+\
 \
 Now we know how to use the scrollable we can take a look at the next item on the list; [menu frames](Frames).
