@@ -1,10 +1,13 @@
-## Initializing scrollable
+## Scrollable
 
-The initialization of a scrollable is through [MenuContents](MenuContents), where you can use the
-method `MenuContents#scrollable`, this method will create open a builder interface with the following:
+Scrollable is used to scroll through pages instead of switching to a whole new page like the pagination. Scrollable is
+very easy to use and to setup. Let's take a look at the how we can initialize a scrollable.
 
 ***
 
+The initialization of a scrollable is through [MenuContents](MenuContents), where you can use the
+method `MenuContents#scrollable`, this method will create a builder interface with the following:
+\
 \
 **Single scrollable**
 
@@ -16,24 +19,6 @@ Scrollable scrollable = MenuContents#scrollable(String id, int showYAxis, int sh
         .vertically();
 ```
 
-_Real example:_
-
-```
-List<Supplier<MenuItem>> items = new ArrayList<>();
-
-for(int i = 0; i < 100; i++){
-    items.add(() -> DisplayItem.of(new ItemStack(Material.CHEST)));
-}
-
-Scrollable scrollable=menuContents.scrollable("example", 5, 7)
-    .items(items)
-    .single(0, 1)
-    .horizontally();
-
-// This will initialize a scrollable with the id 'example', a per page view of '5 * 7 = 35' slots,
-// starting at row 0 and column 1, which means, columns 0 and 8 are not used. (See image below)
-```
-
 \
 **Pattern scrollable**
 
@@ -43,10 +28,99 @@ Scrollable scrollable = MenuContents#scrollable(String id, int showYAxis, int sh
         .pattern(int startRow, int startColumn, Class<? extends ScrollableDirectionPattern> patternClass) // Mark this scrollable will be a single type scrollable, starting at the slot positions given.
         .horizontally(); // Use either horizontally or vertically to define the direction of this scrollable
         .vertically();
+        .repeated(); // Optionally you can use this to repeat the pattern to prevent creating a pattern that is thousands of numbers long
 ```
+
+Now that we know how we can initialize the scrollable, let's take a look at the different types in the next headers.
 
 # Single
 
+Single is the easiest, it's just a bunch of items in a list, and it scrolls either horizontally or vertically.
+
 # Pattern
 
+Pattern is getting a little more complex, here we have to create a pattern first. Let's take a look at how we can do
+that.
+\
+Let's say we want to create a snake kind of scrollable like this:
+\
+![scrollable_snake_pattern.png](images/scrollable_snake_pattern.png)
+\
+We need to create a pattern for this to simplify it for ourselves:
+
+```
+public final class ExamplePattern implements ScrollableDirectionPattern {
+
+    @Override
+    public @NotNull List<@NotNull String> getPattern() {
+        return List.of(
+                "01|##|09|10|11|##|19|20|21",
+                "02|##|08|##|12|##|18|##|22",
+                "03|##|07|##|13|##|17|##|23",
+                "04|05|06|##|14|15|16|##|24"
+        );
+    }
+}
+```
+
+Now that we have created our pattern, we need to register it like this:
+
+```
+public final class TestPlugin extends JavaPlugin {
+    
+    private OdalitaMenus odalitaMenus;
+
+    @Override
+    public void onEnable() {
+        odalitaMenus = OdalitaMenus.createInstance(this);
+        
+        // Register the pattern
+        odalitaMenus.registerPattern(new ExamplePattern());
+    }
+}
+```
+
+Now that we have registered the pattern we can use it in the scrollable builder like this:
+
+```
+.pattern(int startRow, int startColumn, ExamplePattern.class)
+```
+
+\
+Now this will work but then we only have 9 columns we can use, we want to extend it to be as many as we want, but we
+don't want to continue with making this pattern bigger and bigger. So that is where the repeated pattern comes into
+place. Let's take a look at it in the next header
+
 # Repeated pattern
+
+The repeated pattern will repeat the pattern your created in the direction your provided. So if we want to make our
+snake pattern infinite, we just have to use the first 4 columns, because those are unique and the rest can be repeated.
+\
+So let's take a look at how our pattern would look like if we use the repeated pattern strategy:
+
+```
+public final class ExamplePattern implements ScrollableDirectionPattern {
+
+    @Override
+    public @NotNull List<@NotNull String> getPattern() {
+        return List.of(
+                "01|##|09|10",
+                "02|##|08|##",
+                "03|##|07|##",
+                "04|05|06|##"
+        );
+    }
+}
+```
+
+A little smaller huh? There is just one thing we need to do in the builder and that is the following:
+
+```
+.repeated();
+```
+
+If we end the builder with this method, we tell the scrollable to repeat the pattern if necessary. So now we can add as
+many items as we want and it will just continue to make the snake pattern for us.
+\
+\
+Now we know how to use the scrollable we can take a look at the next item on the list; [menu frames](Frames).
