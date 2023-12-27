@@ -93,7 +93,7 @@ place. Let's take a look at it in the next header
 
 # Repeated pattern
 
-The repeated pattern will repeat the pattern your created in the direction your provided. So if we want to make our
+The repeated pattern will repeat the pattern your created in the direction you provided. So if we want to make our
 snake pattern infinite, we just have to use the first 4 columns, because those are unique and the rest can be repeated.
 \
 So let's take a look at how our pattern would look like if we use the repeated pattern strategy:

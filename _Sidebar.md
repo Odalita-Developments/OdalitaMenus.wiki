@@ -4,6 +4,7 @@
     - [Initilializing Menu Util](Getting-started#initilializing-menu-util)
     - [Creating Menu](Getting-started#creating-menu)
   - [Menu types (Inventory types) [Experimental]](MenuTypes)
+  - [Menu properties](MenuProperties)
   - [Menu Contents](MenuContents)
     - [Items](MenuContents#items)
     - [SlotPos](MenuContents#slotpos)

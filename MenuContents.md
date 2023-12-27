@@ -13,6 +13,13 @@ amount of times. More info about the scheduler can be found [here](MenuContents#
 MenuContentsScheduler scheduler();
 ```
 
+The actions method will redirect you to the interface where you can register some actions. More info about the
+actions can be found [here](MenuContents#actions).
+
+```
+MenuContentsEvents actions();
+```
+
 The events method will redirect you to the interface where you can register some event actions. More info about the
 events can be found [here](MenuContents#events).
 
@@ -49,6 +56,13 @@ The firstEmptySlot will return a `SlotPos` with the first empty slot position in
 
 ```
 Optional<SlotPos> firstEmptySlot();
+```
+
+\
+The clear method will clear a specific slot position in the inventory.
+
+```
+clear(SlotPos slotPos);
 ```
 
 \
@@ -93,14 +107,6 @@ The fill method will fill all empty slots remaining in the inventory with the gi
 
 ```
 fill(MenuItem item);
-```
-
-\
-The setAsync method is a method that works the same as the set method, except you can use this method to set an item
-after the menu has been initialized.
-
-```
-setAsync(SlotPos slotPos, MenuItem item, boolean override);
 ```
 
 \
@@ -174,6 +180,12 @@ createSimpleIterator(MenuIteratorType menuIteratorType, int startRow, int startC
 ```
 
 ```
+<T> MenuObjectIterator<T> createObjectIterator(MenuIteratorType menuIteratorType, int startRow, int startColumn,
+                                                            Class<T> clazz,
+                                                            Function<T, MenuItem> menuItemCreatorFunction);
+```
+
+```
 createPatternIterator(Class<? extends IteratorPattern> clazz, List<MenuItem> menuItems);
 ```
 
@@ -189,6 +201,16 @@ able to put items from their own inventory in.
 
 ```
 registerPlaceableItemSlots(int... slots);
+```
+
+Some settings for the placeable items in which way they could be moved, by default both are true.
+
+```
+void allowPlaceableItemShiftClick(boolean allowShiftClick);
+```
+
+```
+void allowPlaceableItemDrag(boolean allowDrag);
 ```
 
 If you want to add default placeable items or something like that, you can use this method to add items to a placeable
@@ -298,6 +320,14 @@ Change or set the global cache key.
 
 ```
 setGlobalCacheKey(String key);
+```
+
+\
+The setId method is to provide an id for the menu, this can be used to get all players that have a menu open with that
+id from the main class.
+
+```
+setId(String id);
 ```
 
 \
@@ -454,6 +484,34 @@ boolean isRunning(String id);
 cancel(String id);
 ```
 
+# Actions
+
+This action is quite a unique one, this action will allow you to change the item meta of an item in the player's
+inventory only client side. Which you can use to set a sell price for a shop item for example.
+\
+The action is like a BiConsumer and has two parameters; `slotPos` and `itemStack` with no return type. So if you want
+to change to apply you must set the item meta on the itemStack parameter.
+\
+\
+An example of what this could look like:
+\
+![matched shop](images/item-meta-changer-matching-shop.png)
+![unmatched shop](images/item-meta-changer-no-matching-shop.png)
+\
+*Don't mind the text, it's dutch since I'm dutch. But it basically tells the sell price and click to sell.*
+
+```
+void changeItemMetaInPlayerInventory(PlayerInventoryItemMetaChanger itemMetaChanger);
+```
+
+This can be used to customize the furnace, brewing stand, etc. inventory.
+\
+All menu properties can be found [here](MenuProperties).
+
+```
+void setProperty(MenuProperty property, int value);
+```
+
 # Events
 
 There are a few events you can listen to, to create your own actions.
@@ -462,6 +520,12 @@ When a player clicks on a placeable item slot.
 
 ```
 void onPlaceableItemClick(PlaceableItemClickAction action);
+```
+
+When a player adds or removes an item in a placeable item slot using shift click.
+
+```
+void onPlaceableItemShiftClick(PlaceableItemShiftClickAction action);
 ```
 
 When a player drags items in all placeable item slots.
@@ -474,4 +538,12 @@ When a player clicks in their own inventory.
 
 ```
 void onPlayerInventoryClick(Consumer<InventoryClickEvent> eventConsumer);
+```
+
+When a player closes the inventory. Here `boolean beforePlaceableItemRemoveAction` is optional, this can be set to true
+to determine whether you want the action to be executed before or after the placeable items are removed. By default this
+is set to `true`, so it will be executed before.
+
+```
+void onClose(boolean beforePlaceableItemRemoveAction, @NotNull Runnable action);
 ```

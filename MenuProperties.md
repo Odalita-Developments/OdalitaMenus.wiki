@@ -1,0 +1,69 @@
+All menu properties are defined below, these properties can only be used in specific menu types:
+
+- BREW_TIME
+    - Menu type: BREWING
+    - *The progress of the down-pointing arrow in a brewing inventory.*
+- FUEL_TIME
+    - Menu type: BREWING
+    - *The progress of the fuel slot in a brewing inventory. This is a value between 0 and 20, with 0 making the bar
+      empty, and 20 making the bar full.*
+- BURN_TIME
+    - Menu type: FURNACE
+    - *The progress of the flame in a furnace inventory.*
+- TICKS_FOR_CURRENT_FUEL
+    - Menu type: FURNACE
+    - *How many total ticks the current fuel should last.*
+- COOK_TIME
+    - Menu type: FURNACE
+    - *The progress of the right-pointing arrow in a furnace inventory.*
+- TICKS_FOR_CURRENT_SMELTING
+    - Menu type: FURNACE
+    - *How many total ticks the current smelting should last.*
+- ENCHANT_BUTTON1
+    - Menu type: ENCHANTING
+    - *In an enchanting inventory, the top button's experience level value.*
+- ENCHANT_BUTTON2
+    - Menu type: ENCHANTING
+    - *In an enchanting inventory, the middle button's experience level value.*
+- ENCHANT_BUTTON3
+    - Menu type: ENCHANTING
+    - *In an enchanting inventory, the bottom button's experience level value.*
+- ENCHANT_XP_SEED
+    - Menu type: ENCHANTING
+    - *In an enchanting inventory, the first four bits of the player's xpSeed.*
+- ENCHANT_ID1
+    - Menu type: ENCHANTING
+    - *In an enchanting inventory, the top button's enchantment's id.*
+- ENCHANT_ID2
+    - Menu type: ENCHANTING
+    - *In an enchanting inventory, the middle button's enchantment's id.*
+- ENCHANT_ID3
+    - Menu type: ENCHANTING
+    - *In an enchanting inventory, the bottom button's enchantment's id.*
+- ENCHANT_LEVEL1
+    - Menu type: ENCHANTING
+    - *In an enchanting inventory, the top button's level value.*
+- ENCHANT_LEVEL2
+    - Menu type: ENCHANTING
+    - *In an enchanting inventory, the middle button's level value.*
+- ENCHANT_LEVEL3
+    - Menu type: ENCHANTING
+    - *In an enchanting inventory, the bottom button's level value.*
+- LEVELS
+    - Menu type: BEACON
+    - *In a beacon inventory, the levels of the beacon.*
+- PRIMARY_EFFECT
+    - Menu type: BEACON
+    - *In a beacon inventory, the primary potion effect.*
+- SECONDARY_EFFECT
+    - Menu type: BEACON
+    - *In a beacon inventory, the secondary potion effect.*
+- REPAIR_COST
+    - Menu type: ANVIL
+    - *The repair's cost in xp levels.*
+- BOOK_PAGE
+    - Menu type: LECTERN
+    - *The lectern's current open book page.*
+
+These properties can be used in [MenuContents#actions#setProperty](MenuContents#actions) to set the value of property
+for the current menu.
