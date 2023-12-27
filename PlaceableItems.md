@@ -169,7 +169,7 @@ And that's it, we now have our custom crafting table menu using placeable items.
 <details>
   <summary>All together</summary>
 
-```
+```java
 @Menu(
     title = "Crafting Table",
     type = MenuType.CHEST_6_ROW
