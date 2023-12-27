@@ -31,7 +31,7 @@ dependencies {
 }
 ```
 
-# Initilializing Menu Util
+# Initilializing library
 
 ```
 public final class TestPlugin extends JavaPlugin {
@@ -50,29 +50,31 @@ public final class TestPlugin extends JavaPlugin {
 In order to define the name and rows your would like your menu to have you'll need to add our annotation above your
 class as follow
 
-```
+```java
 @Menu(
         title = "Test Menu"
 )
-public class TestMenu {
+public final class TestMenu {
 }
 ```
 
 Once you have completed the step above you will need to inherit the MenuProvider to complete the creation of your menu.
 
-```
+```java
 @Menu(
         title = "Test Menu"
 )
-public class TestMenu implements PlayerMenuProvider {
+public final class TestMenu implements PlayerMenuProvider {
 
     @Override
     public void onLoad(@NotNull Player player, @NotNull MenuContents menuContents) {
         // This is where you would add your items to the menu
     }
 }
+```
 
 Now the menu is created we want to open this menu for a player.
+
 ```java
 public final class TestPlugin extends JavaPlugin {
     
