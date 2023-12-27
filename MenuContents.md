@@ -325,6 +325,8 @@ setGlobalCacheKey(String key);
 \
 The setId method is to provide an id for the menu, this can be used to get all players that have a menu open with that
 id from the main class.
+\
+This id could also be set in the Menu annotation, but this is not required.
 
 ```
 setId(String id);
