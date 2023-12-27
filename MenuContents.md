@@ -545,5 +545,5 @@ to determine whether you want the action to be executed before or after the plac
 is set to `true`, so it will be executed before.
 
 ```
-void onClose(boolean beforePlaceableItemRemoveAction, @NotNull Runnable action);
+void onClose(boolean beforePlaceableItemRemoveAction, Runnable action);
 ```

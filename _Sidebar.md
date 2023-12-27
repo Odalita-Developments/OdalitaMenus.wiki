@@ -9,6 +9,7 @@
     - [Items](MenuContents#items)
     - [SlotPos](MenuContents#slotpos)
     - [Scheduler](MenuContents#scheduler)
+    - [Actions](MenuContents#actions)
     - [Events](MenuContents#events)
   - [Menu providers](MenuProviders)
     - [Menu provider loader](MenuProviders#loader)
