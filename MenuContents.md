@@ -9,21 +9,21 @@ Starting off with a few methods to redirect to different interfaces.
 The scheduler method will redirect you to the menu scheduler to run some tasks with a delay, a period and a certain
 amount of times. More info about the scheduler can be found [here](MenuContents#scheduler).
 
-```
+```java
 MenuContentsScheduler scheduler();
 ```
 
 The actions method will redirect you to the interface where you can register some actions. More info about the
 actions can be found [here](MenuContents#actions).
 
-```
+```java
 MenuContentsEvents actions();
 ```
 
 The events method will redirect you to the interface where you can register some event actions. More info about the
 events can be found [here](MenuContents#events).
 
-```
+```java
 MenuContentsEvents events();
 ```
 
@@ -40,35 +40,35 @@ already was. By default, this parameter is set to `true`.
 \
 The set method is as simple as you think, you set the given item on the given position in the menu.
 
-```
-set(SlotPos slotPos, MenuItem item, boolean override);
+```java
+void set(SlotPos slotPos, MenuItem item, boolean override);
 ```
 
 \
 The add method will add an item on the first empty slot position in the inventory.
 
-```
-add(MenuItem item);
+```java
+void add(MenuItem item);
 ```
 
 \
 The firstEmptySlot will return a `SlotPos` with the first empty slot position in the inventory.
 
-```
+```java
 Optional<SlotPos> firstEmptySlot();
 ```
 
 \
 The clear method will clear a specific slot position in the inventory.
 
-```
-clear(SlotPos slotPos);
+```java
+void clear(SlotPos slotPos);
 ```
 
 \
 The isEmpty method can be used to check if a slot position is empty.
 
-```
+```java
 boolean isEmpty(SlotPos slotPos);
 ```
 
@@ -76,121 +76,121 @@ boolean isEmpty(SlotPos slotPos);
 The fillRow method will fill an entire row with the given items, you have to specify a row between 0-5, where 0 is the
 top layer.
 
-```
-fillRow(int row, MenuItem item);
+```java
+void fillRow(int row, MenuItem item);
 ```
 
 \
 The fillColumn method will fill an entire column with the given items, you have to specify a column between 0-8, where 0
 is the left layer.
 
-```
-fillColumn(int column, MenuItem item);
+```java
+void fillColumn(int column, MenuItem item);
 ```
 
 \
 The fillRectangle method will fill the outer layer between the given start and end slot positions with the given item.
 
-```
-fillRectangle(SlotPos fromPos, SlotPos toPos, MenuItem item);
+```java
+void fillRectangle(SlotPos fromPos, SlotPos toPos, MenuItem item);
 ```
 
 \
 The fillBorders method will fill the outer layer of the inventory with the given item.
 
-```
-fillBorders(MenuItem item);
+```java
+void fillBorders(MenuItem item);
 ```
 
 \
 The fill method will fill all empty slots remaining in the inventory with the given item.
 
-```
-fill(MenuItem item);
+```java
+void fill(MenuItem item);
 ```
 
 \
 Refreshable items can be used to manually update an item in the inventory.
 
-```
-setRefreshable(SlotPos slotPos, Supplier<MenuItem> item, boolean override);
+```java
+void setRefreshable(SlotPos slotPos, Supplier<MenuItem> item, boolean override);
 ```
 
 The refresh item methods will only update items that are set as refreshable or are updatable according to
 MenuItem#isUpdatable to force update the item.
 
-```
-refreshItem(SlotPos slotPos);
-```
-
-```
-refreshItems(SlotPos... slotPosses);
+```java
+void refreshItem(SlotPos slotPos);
 ```
 
+```java
+void refreshItems(SlotPos... slotPosses);
 ```
-refreshItems(int... slots);
+
+```java
+void refreshItems(int... slots);
 ```
 
 \
 The following methods; setDisplay, setClickable, setUpdatable. Will do the same as the set method, but these methods
 will construct the MenuItem for you.
 
-```
-setDisplay(SlotPos slotPos, ItemStack itemStack);
-```
-
-```
-setDisplay(SlotPos slotPos, Material material);
+```java
+void setDisplay(SlotPos slotPos, ItemStack itemStack);
 ```
 
-```
-setDisplay(SlotPos slotPos, Material material, String displayName);
-```
-
-```
-setClickable(SlotPos slotPos,ItemStack itemStack,Consumer<InventoryClickEvent> event);
+```java
+void setDisplay(SlotPos slotPos, Material material);
 ```
 
-```
-setClickable(SlotPos slotPos, Material material, Consumer<InventoryClickEvent> event);
-```
-
-```
-setClickable(SlotPos slotPos, Material material, String displayName, Consumer<InventoryClickEvent> event);
+```java
+void setDisplay(SlotPos slotPos, Material material, String displayName);
 ```
 
-```
-setUpdatable(SlotPos slotPos, Supplier<ItemStack> itemStack, Consumer<InventoryClickEvent> event);
+```java
+void setClickable(SlotPos slotPos,ItemStack itemStack,Consumer<InventoryClickEvent> event);
 ```
 
+```java
+void setClickable(SlotPos slotPos, Material material, Consumer<InventoryClickEvent> event);
 ```
-setUpdatable(SlotPos slotPos, Supplier<ItemStack> itemStack, Consumer<InventoryClickEvent> event, int time);
+
+```java
+void setClickable(SlotPos slotPos, Material material, String displayName, Consumer<InventoryClickEvent> event);
+```
+
+```java
+void setUpdatable(SlotPos slotPos, Supplier<ItemStack> itemStack, Consumer<InventoryClickEvent> event);
+```
+
+```java
+void setUpdatable(SlotPos slotPos, Supplier<ItemStack> itemStack, Consumer<InventoryClickEvent> event, int time);
 ```
 
 \
 Learn more about iterators [here](Iterators).
 
-```
-createIterator(String iterator, MenuIteratorType menuIteratorType, int startRow, int startColumn);
+```java
+MenuIterator createIterator(String iterator, MenuIteratorType menuIteratorType, int startRow, int startColumn);
 ```
 
-```
-createSimpleIterator(MenuIteratorType menuIteratorType, int startRow, int startColumn,
+```java
+void createSimpleIterator(MenuIteratorType menuIteratorType, int startRow, int startColumn,
         List<MenuItem> menuItems, int... blacklisted);
 ```
 
-```
+```java
 <T> MenuObjectIterator<T> createObjectIterator(MenuIteratorType menuIteratorType, int startRow, int startColumn,
                                                             Class<T> clazz,
                                                             Function<T, MenuItem> menuItemCreatorFunction);
 ```
 
-```
-createPatternIterator(Class<? extends IteratorPattern> clazz, List<MenuItem> menuItems);
+```java
+void createPatternIterator(Class<? extends IteratorPattern> clazz, List<MenuItem> menuItems);
 ```
 
-```
-createDirectionsPatternIterator(Class<? extends DirectionPattern> clazz, List<MenuItem> menuItems);
+```java
+void createDirectionsPatternIterator(Class<? extends DirectionPattern> clazz, List<MenuItem> menuItems);
 ```
 
 \
@@ -199,39 +199,39 @@ Learn more about placeable items [here](PlaceableItems).
 The registerPlaceableItemSlots method is a method where you can specify an array of slot positions where players are
 able to put items from their own inventory in.
 
-```
-registerPlaceableItemSlots(int... slots);
+```java
+void registerPlaceableItemSlots(int... slots);
 ```
 
 Some settings for the placeable items in which way they could be moved, by default both are true.
 
-```
+```java
 void allowPlaceableItemShiftClick(boolean allowShiftClick);
 ```
 
-```
+```java
 void allowPlaceableItemDrag(boolean allowDrag);
 ```
 
 If you want to add default placeable items or something like that, you can use this method to add items to a placeable
 item slot.
 
-```
-setForcedPlaceableItem(SlotPos slotPos, ItemStack itemStack);
+```java
+void setForcedPlaceableItem(SlotPos slotPos, ItemStack itemStack);
 ```
 
 The removePlaceableItems method is a method where you can specify how the placeable items will be handled after closing
 the inventory.
 
-```
-placeableItemsCloseAction(PlaceableItemsCloseAction action);
+```java
+void placeableItemsCloseAction(PlaceableItemsCloseAction action);
 ```
 
-```
+```java
 Optional<SlotPos> firstEmptyPlaceableItemSlot();
 ```
 
-```
+```java
 Map<Integer, ItemStack> getPlaceableItems();
 ```
 
@@ -240,12 +240,16 @@ Learn more about pagination [here](Pagination).
 \
 The pagination method will open a builder to specify all needed information for the pagination you want to create.
 
-```
-pagination(String id, int itemsPerPage, MenuIterator iterator);
+```java
+PaginationBuilder.ItemPaginationBuilder pagination(String id, int itemsPerPage, MenuIterator iterator);
 ```
 
+```java
+<T> PaginationBuilder.ObjectPaginationBuilder<T> pagination(String id, int itemsPerPage, MenuObjectIterator<T> iterator);
 ```
-pagination(String id, int itemsPerPage);
+
+```java
+PaginationBuilder pagination(String id, int itemsPerPage);
 ```
 
 \
@@ -253,8 +257,8 @@ Learn more about scrollable [here](Scrollable).
 \
 The scrollable method will open a builder to specify all needed information for the scrollable you want to create.
 
-```
-scrollable(String id, int showYAxis, int showXAxis);
+```java
+ScrollableBuilder scrollable(String id, int showYAxis, int showXAxis);
 ```
 
 \
@@ -262,64 +266,68 @@ The setPageSwitchUpdateItem method is a method where you can set an item on a sl
 a player changes from page,
 this only applies to pagination and scrollable.
 
-```
-setPageSwitchUpdateItem(SlotPos slotPos, PageUpdatableItem menuItem);
+```java
+void setPageSwitchUpdateItem(SlotPos slotPos, PageUpdatableItem menuItem);
 ```
 
 \
 __Experimental__ Learn more about frames [here](Frames).
 
-```
-registerFrame(String id, SlotPos slotPos, Class<? extends MenuFrameProvider> frame);
+```java
+void registerFrame(String id, SlotPos slotPos, Class<? extends MenuFrameProvider> frame);
 ```
 
-```
+```java
 boolean loadFrame(String id, Object... arguments);
 ```
 
-```
-unloadFrame(String id);
-```
-
-```
-registerFrameOverlaySlots(SlotPos... slots);
+```java
+void unloadFrame(String id);
 ```
 
-```
-registerFrameOverlaySlots(int... slots);
+```java
+void registerFrameOverlaySlots(SlotPos... slots);
 ```
 
+```java
+void registerFrameOverlaySlots(int... slots);
 ```
+
+```java
 String loadedFrameId();
 ```
 
 \
 The cache methods is a simple caching system with keys and values that you can use inside a MenuTask for example.
 
-```
-cache(String key, T def);
+```java
+MenuSessionCache cache();
 ```
 
+```java
+<T> T cache(String key, T def);
 ```
-cache(String key);
+
+```java
+<T> T cache(String key);
 ```
 
 This method will set a new caching value in the cache.
 
-```
-setCache(String key, Object value);
+```java
+MenuContents setCache(String key, Object value);
 ```
 
 This method will prune the value of the given key.
 
-```
-pruneCache(String key);
+```java
+MenuContents pruneCache(String key);
 ```
 
 Change or set the global cache key.
 
-```
-setGlobalCacheKey(String key);
+```java
+void setGlobalCacheKey(String key);
 ```
 
 \
@@ -328,41 +336,41 @@ id from the main class.
 \
 This id could also be set in the Menu annotation, but this is not required.
 
-```
-setId(String id);
+```java
+void setId(String id);
 ```
 
 \
 The setTitle method is a method that will change the title of the current inventory without opening a completely new
 inventory.
 
-```
-setTitle(String title);
+```java
+void setTitle(String title);
 ```
 
 \
 The setMenuType method is a method that will change the type of the current inventory, this is currently only possible
 before the player has opened the inventory, so this can't be used in the scheduler or asynchronously.
 
-```
-setMenuType(MenuType menuType);
+```java
+void setMenuType(MenuType menuType);
 ```
 
 \
 The closeInventory method will close the inventory and handle the placeable items how you specified it.
 
-```
-closeInventory(Player player, PlaceableItemsCloseAction action);
+```java
+void closeInventory(Player player, PlaceableItemsCloseAction action);
 ```
 
 \
 Get the max rows and columns of this menu.
 
-```
+```java
 int maxRows();
 ```
 
-```
+```java
 int maxColumns();
 ```
 
@@ -413,28 +421,28 @@ The class contains 4 different methods which you can see down below.
 
 This function allowes you to create a SlotPos variable based on the row and column you provide.
 
-```
+```java
 static SlotPos of(int row, int column)
 ```
 
 This function does pretty much the same as the one above. The only difference in this one is here you'll have to provide
 the complete slot such as `40`.
 
-```
+```java
 static SlotPos of(int slot)
 ```
 
 This function is inteded to be used in other types of inventories such as `Droppers` therefor you'll have the parameters
 height and width because those types of inventories differ from the usual `6x9` size.
 
-```
+```java
 static SlotPos of(int height, int width, int row, int column)
 ```
 
 The function here is the same as above except for the entire slot difference. So you'll have to provide an complete
 integer such as `40`.
 
-```
+```java
 static SlotPos of(int height, int width, int slot)
 ```
 
@@ -458,32 +466,32 @@ This interface contains the following methods:
 \
 `runTimes` is the amount of times the task should be executed, specify 0 for infinite (optional)
 
-```
+```java
 MenuTask delay(String id, Runnable runnable, int ticksDelay, int ticksPeriod, int runTimes)
 ```
 
-```
+```java
 MenuTask delay(String id, Runnable runnable, int ticksDelay, int ticksPeriod);
 ```
 
-```
+```java
 MenuTask delay(String id, Runnable runnable, int ticksDelay);
 ```
 
-```
+```java
 MenuTask schedule(String id, Runnable runnable, int ticksPeriod, int runTimes);
 ```
 
-```
+```java
 MenuTask schedule(String id, Runnable runnable, int ticksPeriod);
 ```
 
-```
+```java
 boolean isRunning(String id);
 ```
 
-```
-cancel(String id);
+```java
+void cancel(String id);
 ```
 
 # Actions
@@ -502,7 +510,7 @@ An example of what this could look like:
 \
 *Don't mind the text, it's dutch since I'm dutch. But it basically tells the sell price and click to sell.*
 
-```
+```java
 void changeItemMetaInPlayerInventory(PlayerInventoryItemMetaChanger itemMetaChanger);
 ```
 
@@ -510,7 +518,7 @@ This can be used to customize the furnace, brewing stand, etc. inventory.
 \
 All menu properties can be found [here](MenuProperties).
 
-```
+```java
 void setProperty(MenuProperty property, int value);
 ```
 
@@ -520,25 +528,25 @@ There are a few events you can listen to, to create your own actions.
 
 When a player clicks on a placeable item slot.
 
-```
+```java
 void onPlaceableItemClick(PlaceableItemClickAction action);
 ```
 
 When a player adds or removes an item in a placeable item slot using shift click.
 
-```
+```java
 void onPlaceableItemShiftClick(PlaceableItemShiftClickAction action);
 ```
 
 When a player drags items in all placeable item slots.
 
-```
+```java
 void onPlaceableItemDrag(PlaceableItemDragAction action);
 ```
 
 When a player clicks in their own inventory.
 
-```
+```java
 void onPlayerInventoryClick(Consumer<InventoryClickEvent> eventConsumer);
 ```
 
@@ -546,6 +554,6 @@ When a player closes the inventory. Here `boolean beforePlaceableItemRemoveActio
 to determine whether you want the action to be executed before or after the placeable items are removed. By default this
 is set to `true`, so it will be executed before.
 
-```
+```java
 void onClose(boolean beforePlaceableItemRemoveAction, Runnable action);
 ```

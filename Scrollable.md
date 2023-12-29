@@ -11,7 +11,7 @@ method `MenuContents#scrollable`, this method will create a builder interface wi
 \
 **Single scrollable**
 
-```
+```java
 Scrollable scrollable = MenuContents#scrollable(String id, int showYAxis, int showXAxis) // Give this scrollable an id, the amount of rows it will show on the y axis and the amount of columns on the x axis
         .items(List<MenuItem> items) // A list of default items (Optional)
         .single(int startRow, int startColumn) // Mark this scrollable will be a single type scrollable, starting at the slot positions given.
@@ -22,7 +22,7 @@ Scrollable scrollable = MenuContents#scrollable(String id, int showYAxis, int sh
 \
 **Pattern scrollable**
 
-```
+```java
 Scrollable scrollable = MenuContents#scrollable(String id, int showYAxis, int showXAxis) // Give this scrollable an id, the amount of rows it will show on the y axis and the amount of columns on the x axis
         .items(List<MenuItem> items) // A list of default items (Optional)
         .pattern(int startRow, int startColumn, Class<? extends ScrollableDirectionPattern> patternClass) // Mark this scrollable will be a single type scrollable, starting at the slot positions given.
@@ -48,7 +48,7 @@ Let's say we want to create a snake kind of scrollable like this:
 \
 We need to create a pattern for this to simplify it for ourselves:
 
-```
+```java
 public final class ExamplePattern implements ScrollableDirectionPattern {
 
     @Override
@@ -65,7 +65,7 @@ public final class ExamplePattern implements ScrollableDirectionPattern {
 
 Now that we have created our pattern, we need to register it like this:
 
-```
+```java
 public final class TestPlugin extends JavaPlugin {
     
     private OdalitaMenus odalitaMenus;
@@ -82,7 +82,7 @@ public final class TestPlugin extends JavaPlugin {
 
 Now that we have registered the pattern we can use it in the scrollable builder like this:
 
-```
+```java
 .pattern(int startRow, int startColumn, ExamplePattern.class)
 ```
 
@@ -98,7 +98,7 @@ snake pattern infinite, we just have to use the first 4 columns, because those a
 \
 So let's take a look at how our pattern would look like if we use the repeated pattern strategy:
 
-```
+```java
 public final class ExamplePattern implements ScrollableDirectionPattern {
 
     @Override
@@ -115,7 +115,7 @@ public final class ExamplePattern implements ScrollableDirectionPattern {
 
 A little smaller huh? There is just one thing we need to do in the builder and that is the following:
 
-```
+```java
 .repeated();
 ```
 

@@ -20,7 +20,7 @@ By using [MenuContents#registerPlaceableItemSlots](MenuContents).
 
 \
 So our code would look something like this at the moment:
-```
+```java
 @Menu(
         title = "Crafting Table",
         type = MenuType.CHEST_6_ROW
@@ -71,7 +71,7 @@ item inside a placeable item slot.
 These events can be found in [MenuContents#events](MenuContents#events).
 \
 So we can add the following code inside our `onLoad` method:
-```
+```java
 contents.events().onPlaceableItemShiftClick((slots, addedItem, event) -> {
     this.matchRecipe(contents);
     return true;
@@ -89,7 +89,7 @@ contents.events().onPlaceableItemDrag((slots, event) -> {
 ```
 \
 And outside the `onLoad` method we want to add the private `matchRecipe` method:
-```
+```java
 private void matchRecipe(MenuContents contents) {
     ItemStack[][] matrix = new ItemStack[3][3];
 
@@ -119,7 +119,7 @@ Now that we listen to the events and that we can match recipes, we need to displ
 \
 We could do this using a refreshable item and the cache. So let's add the following code inside our `onLoad` method:
 
-```
+```java
 contents.setRefreshable(25, () -> {
     // Get result from cache, if present set clickable item, otherwise set barrier display item
     ItemStack result = contents.cache("RESULT", null);
@@ -141,7 +141,7 @@ contents.setRefreshable(25, () -> {
 ```
 \
 Now that we have our result item, we need to update our matchRecipe method to set the result in the cache.
-```
+```java
 private void matchRecipe(MenuContents contents) {
     /* ... previous code */
 

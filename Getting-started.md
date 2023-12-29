@@ -33,7 +33,7 @@ dependencies {
 
 # Initilializing library
 
-```
+```java
 public final class TestPlugin extends JavaPlugin {
     
     private OdalitaMenus odalitaMenus;

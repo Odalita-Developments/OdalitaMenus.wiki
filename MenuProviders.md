@@ -130,7 +130,7 @@ provider, you need to register a menu provider loader. So let's create a custom 
 \
 The custom menu provider **always** needs to be an interface, and it needs to extend the `MenuProvider` interface.
 
-```
+```java
 public interface MyCustomMenuProvider extends MenuProvider {
 
     void loadMyMenu(@NotNull Player player, @NotNull MyCustomPlayer myCustomPlayer, @NotNull MenuContents menuContents);
@@ -139,7 +139,7 @@ public interface MyCustomMenuProvider extends MenuProvider {
 
 Now we have our custom provider, but we still need to create a loader for it, so let's do that.
 
-```
+```java
 public final class MyCustomMenuProviderLoader implements MenuProviderLoader<MyCustomMenuProvider> {
     
     @Override
@@ -155,7 +155,7 @@ public final class MyCustomMenuProviderLoader implements MenuProviderLoader<MyCu
 
 Now we have our custom provider and loader, but we still need to register them.
 
-```
+```java
 public final class TestPlugin extends JavaPlugin {
     
     private OdalitaMenus odalitaMenus;
@@ -172,7 +172,7 @@ public final class TestPlugin extends JavaPlugin {
 
 Now we can create a menu with our custom provider like this:
 
-```
+```java
 @Menu(
         title = "My custom menu"
 )
@@ -194,7 +194,7 @@ public final class MyCustomTestMenu implements MyCustomMenuProvider {
 
 Now we have our menu with our custom menu provider, so let's open it for a player.
 
-```
+```java
 public final class TestPlugin extends JavaPlugin {
     
     private OdalitaMenus odalitaMenus;

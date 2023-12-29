@@ -25,7 +25,7 @@ We have added support for multiple menu types (inventory types), here is a list 
 
 These types can be used by adding the type to the annotation as follow:
 
-```
+```java
 @Menu(
         title = "Test Chest 6 Row Menu",
         type = MenuType.CHEST_6_ROW // This is where we define the menu type, it can be accessed by the enum MenuType

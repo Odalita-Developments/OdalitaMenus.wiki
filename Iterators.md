@@ -13,7 +13,7 @@ To create a `MenuIterator` we can use one the following methods:
 **Normal iterator**
 \
 *Could be used to create an iterator and set the items later using the iterator methods yourself.*
-```
+```java
 MenuIterator menuIterator = MenuContents#createIterator(
     String id, // Id of the iterator
     MenuIteratorType type, // The direction of the iterator
@@ -24,7 +24,7 @@ MenuIterator menuIterator = MenuContents#createIterator(
 **Simple iterator**
 \
 *Could be used to create an iterator when you already have all the information you need to initialize it.*
-```
+```java
 MenuContents#createSimpleIterator(
     String id, // Id of the iterator
     MenuIteratorType type, // The direction of the iterator
@@ -39,21 +39,21 @@ MenuContents#createSimpleIterator(
 *Could be used to create an iterator that follows the "path" of a pattern.*
 \
 *To learn more about patterns and how to create and register them, go to [patterns](Patterns).*
-```
+```java
 MenuContents#createPatternIterator(
     MenuPattern pattern, // The pattern class
     List<MenuItems> items // Items to fill the iterator with
 );
 ```
 Or
-```
+```java
 MenuContents#createPatternIterator(
     Class<? extends IteratorPattern> patternClass, // The iterator pattern class
     List<MenuItems> items // Items to fill the iterator with
 );
 ```
 Or
-```
+```java
 MenuContents#createDirectionsPatternIterator(
     Class<? extends DirectionPattern> patternClass, // The directions pattern class
     List<MenuItems> items // Items to fill the iterator with
@@ -68,7 +68,7 @@ that are in the same world as the player that had opened the menu and sort them 
 \
 So let's bring that example to life.
 \
-```
+```java
 @Menu(
         title = "Players in same world",
         type = MenuType.CHEST_6_ROW
@@ -105,7 +105,7 @@ The only thing left to do is to actually add the players (objects) to the iterat
 \
 \
 In this case we could use the easy way, which is to just add all online players to the iterator.
-```
+```java
 // Add all online players to the iterator
 for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
     iterator.add(onlinePlayer);
@@ -116,7 +116,7 @@ But imagine we have a heavy filter that takes a lot of time to process. Then we 
 the iterator, because that would mean that the menu would take a lot of time to open. so instead we could just create
 a batch and then add all players to the iterator and then end the batch. This way it will only process the filter once
 instead of for every player added.
-```
+```java
 // Create the batch
 iterator.createBatch();
 
