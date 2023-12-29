@@ -16,6 +16,8 @@
     - [Custom menu provider](MenuProviders#custom)
   - [Placeable items](PlaceableItems)
   - [Iterators](Iterators)
+    - [MenuIterator](Iterators#menuiterator)
+    - [ObjectIterator](Iterators#objectiterator)
   - [Patterns](Patterns)
   - [Pagination](Pagination)
   - [Scrollable](Scrollable)
