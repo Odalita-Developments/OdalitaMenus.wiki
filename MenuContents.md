@@ -167,6 +167,14 @@ void setUpdatable(SlotPos slotPos, Supplier<ItemStack> itemStack, Consumer<Inven
 void setUpdatable(SlotPos slotPos, Supplier<ItemStack> itemStack, Consumer<InventoryClickEvent> event, int time);
 ```
 
+```java
+void setUpdatable(SlotPos slotPos, Supplier<ItemStack> itemStack, int time);
+```
+
+```java
+void setUpdatable(SlotPos slotPos, Supplier<ItemStack> itemStack);
+```
+
 \
 Learn more about iterators [here](Iterators).
 
@@ -556,4 +564,40 @@ is set to `true`, so it will be executed before.
 
 ```java
 void onClose(boolean beforePlaceableItemRemoveAction, Runnable action);
+```
+
+Same as above but with a supplier to return a MenuCloseResult, this can be used to keep the inventory open based on
+certain conditions for example.
+```java
+void onClose(boolean beforePlaceableItemRemoveAction, Supplier<MenuCloseResult> action);
+```
+
+Below methods can be used to listen to bukkit inventory events, InventoryCloseEvent is not included, you can use the
+above methods for that.
+\
+**(Note)** These events are only called when something happens in the inventory of the menu, so
+all checks related to checking if the inventory is this menu are not needed.
+```java
+<T extends InventoryEvent> OdalitaEventListener onInventoryEvent(Class<? extends T> eventClass, Consumer<T> eventConsumer, EventPriority priority, boolean ignoreCancelled);
+```
+
+```java
+<T extends InventoryEvent> OdalitaEventListener onInventoryEvent(Class<? extends T> eventClass, Consumer<T> eventConsumer, EventPriority priority);
+```
+
+```java
+<T extends InventoryEvent> OdalitaEventListener onInventoryEvent(Class<? extends T> eventClass, Consumer<T> eventConsumer);
+```
+
+Same as above but then for bukkit player events.
+```java
+<T extends PlayerEvent> OdalitaEventListener onPlayerEvent(Class<? extends T> eventClass, Consumer<T> eventConsumer, EventPriority priority, boolean ignoreCancelled);
+```
+
+```java
+<T extends PlayerEvent> OdalitaEventListener onPlayerEvent(Class<? extends T> eventClass, Consumer<T> eventConsumer, EventPriority priority);
+```
+
+```java
+<T extends PlayerEvent> OdalitaEventListener onPlayerEvent(Class<? extends T> eventClass, Consumer<T> eventConsumer);
 ```

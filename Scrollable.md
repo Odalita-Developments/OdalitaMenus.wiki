@@ -1,7 +1,7 @@
 ## Scrollable
 
 Scrollable is used to scroll through pages instead of switching to a whole new page like the pagination. Scrollable is
-very easy to use and to setup. Let's take a look at the how we can initialize a scrollable.
+very easy to use and to setup. Let's take a look at how we can initialize a scrollable.
 
 ***
 
